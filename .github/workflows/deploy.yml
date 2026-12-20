@@ -1,0 +1,68 @@
+# Деплой Vue SPA на GitHub Pages
+#
+# Workflow собирает проект и публикует dist/ через GitHub Pages.
+# Сайт будет доступен по адресу:
+#   https://<owner>.github.io/pasports-mvp/
+#
+# Перед использованием:
+#   1. В настройках репозитория: Settings → Pages → Source = "GitHub Actions"
+#   2. Убедитесь, что ветка указана правильно (по умолчанию main)
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Позволяет запускать workflow вручную
+  workflow_dispatch:
+
+# Права для GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Разворачивать только одну параллельную сборку
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

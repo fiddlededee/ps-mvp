@@ -1,0 +1,233 @@
+# AddMultiplayer.eu — Инфраструктура для совместного редактирования
+
+## Что это
+
+**AddMultiplayer.eu** — это managed Hocuspocus сервер для Tiptap редакторов. Предоставляет реальное время совместного редактирования (Google Docs-style) через WebSocket + Yjs CRDT.
+
+- Хостинг: EU (Бельгия)
+- Протокол: WebSocket через Yjs CRDT
+- Поддержка: React, Vue, Next.js, plain JS, Bubble
+
+---
+
+## Ключевые концепции
+
+### WebSocket endpoint
+```
+wss://collab.addmultiplayer.eu/{docServerId}
+```
+- `docServerId` — идентификатор проекта из дашборда AddMultiplayer
+- Публичный (client-safe)
+
+### Документы (комнаты)
+- Каждый документ = отдельная "комната" (room)
+- Имя документа передаётся в `name` параметре HocuspocusProvider
+- Пример: `name: 'passport-123'`
+
+---
+
+## Credentials (из дашборда AddMultiplayer)
+
+| Credential | Назначение | Где используется |
+|------------|------------|------------------|
+| **Document Server ID** | Идентификатор проекта | WebSocket URL (публичный) |
+| **Document Server Secret** | HS256 ключ для подписи JWT | **Только backend** — никогда не экспонировать клиенту |
+| **Content API Secret** | REST API аутентификация | **Только backend** |
+
+---
+
+## Аутентификация (JWT)
+
+AddMultiplayer требует JWT токен для подключения к WebSocket.
+
+### Требования к JWT:
+- Алгоритм: **HS256** (строго)
+- Подписывается **Document Server Secret**
+- Должен содержать `exp` claim (Unix timestamp)
+- Рекомендуется короткий срок жизни (30s-5min)
+
+### Генерация JWT (backend, Node.js пример):
+```js
+import jwt from 'jsonwebtoken';
+
+function createToken(docServerSecret) {
+  return jwt.sign(
+    {
+      // Можно добавить кастомные claims (userId, role, etc.)
+    },
+    docServerSecret,
+    {
+      algorithm: 'HS256',
+      expiresIn: '30s',
+    }
+  );
+}
+```
+
+### Flow:
+1. Клиент аутентифицируется в вашем приложении
+2. Backend генерирует короткоживущий JWT с Document Server Secret
+3. Клиент получает JWT и передаёт в HocuspocusProvider
+4. Provider открывает WebSocket и отправляет токен в auth message
+5. AddMultiplayer проверяет HS256 + exp и разрешает/отклоняет подключение
+
+---
+
+## Интеграция с Vue (клиентская часть)
+
+### Установка зависимостей:
+```bash
+npm install @hocuspocus/provider yjs @tiptap/vue-3 @tiptap/starter-kit
+```
+
+### Подключение к документу:
+```js
+import { HocuspocusProvider } from '@hocuspocus/provider';
+import { Y } from 'yjs';
+
+const docServerId = 'your-document-server-id'; // из дашборда
+const documentName = 'passport-123'; // имя документа
+
+// Создание Yjs документа
+const ydoc = new Y.Doc();
+
+// Подключение к AddMultiplayer
+const provider = new HocuspocusProvider({
+  url: `wss://collab.addmultiplayer.eu/${docServerId}`,
+  name: documentName,
+  document: ydoc,
+  
+  // JWT токен (функция для автоматического обновления при reconnect)
+  token: async () => {
+    const res = await fetch('/api/collab-token'); // ваш backend endpoint
+    const { token } = await res.json();
+    return token;
+  },
+  
+  // Callbacks
+  onSynced: () => {
+    console.log('Document synced');
+  },
+  onDisconnect: () => {
+    console.log('Disconnected');
+  },
+});
+```
+
+### Использование с Tiptap (Vue 3):
+```vue
+<script setup lang="ts">
+import { useEditor, EditorContent } from '@tiptap/vue-3';
+import StarterKit from '@tiptap/starter-kit';
+import Collaboration from '@tiptap/extension-collaboration';
+import { HocuspocusProvider } from '@hocuspocus/provider';
+import { Y } from 'yjs';
+
+const ydoc = new Y.Doc();
+const provider = new HocuspocusProvider({
+  url: `wss://collab.addmultiplayer.eu/${docServerId}`,
+  name: documentName,
+  document: ydoc,
+  token: async () => {
+    // Получить JWT с backend
+  },
+});
+
+const editor = useEditor({
+  extensions: [
+    StarterKit.configure({
+      // Отключаем History, т.к. используем Collaboration
+      history: false,
+    }),
+    Collaboration.configure({
+      document: ydoc,
+    }),
+  ],
+});
+</script>
+
+<template>
+  <EditorContent :editor="editor" />
+</template>
+```
+
+---
+
+## Content API (backend, для чтения/записи документов)
+
+REST API для серверных операций (создание, чтение, замена документов).
+
+### Endpoint:
+```
+GET/PUT https://addmultiplayer.eu/api/v1/document-servers/{docServerId}/documents/{name}
+Authorization: Bearer <Content API Secret>
+```
+
+### Примеры:
+```bash
+# Получить документ
+curl -H "Authorization: Bearer <Content API Secret>" \
+  https://addmultiplayer.eu/api/v1/document-servers/{docServerId}/documents/{name}
+
+# Создать/заменить документ
+curl -X PUT \
+  -H "Authorization: Bearer <Content API Secret>" \
+  -H "Content-Type: application/json" \
+  -d '{"content": "<p>Hello World</p>"}' \
+  https://addmultiplayer.eu/api/v1/document-servers/{docServerId}/documents/{name}
+```
+
+---
+
+## Webhooks (для персистентности)
+
+AddMultiplayer отправляет webhooks с содержимым документа при каждом изменении.
+
+### Форматы:
+- **Bubble-compatible**: JSON + HTML
+- **Hocuspocus-compatible**: подписанный формат с заголовком `X-Hocuspocus-`
+
+### Настройка:
+В дашборде AddMultiplayer указываете URL вашего backend для получения webhook'ов.
+
+---
+
+## Pricing
+
+| Plan | Цена/мес | Проекты | Документы | Concurrent connections |
+|------|----------|---------|-----------|------------------------|
+| Free | €0 | 1 | 5 | 5 |
+| Starter | €20 | — | — | — |
+| Pro | €50 | 5 | 5,000 | 200 |
+| Business | €500 | 10 | 50,000 | 1,000 |
+
+Free tier включает webhooks и MCP доступ, кредитная карта не требуется.
+
+---
+
+## Что нужно для нашего проекта
+
+### Backend (если нужен):
+1. Endpoint для генерации JWT: `/api/collab-token`
+2. Хранение Document Server Secret (env variable)
+3. Опционально: webhook handler для сохранения документов в БД
+
+### Frontend (Vue):
+1. Установить: `@hocuspocus/provider`, `yjs`, `@tiptap/vue-3`, `@tiptap/starter-kit`, `@tiptap/extension-collaboration`
+2. Создать composable `useCollaboration()` для управления подключением
+3. Интегрировать Tiptap editor с Collaboration extension
+4. Добавить UI для отображения статуса подключения (synced/disconnected)
+
+### MVP подход:
+Для MVP можно начать без backend:
+- Использовать Document Server Secret напрямую в frontend (НЕ БЕЗОПАСНО для production!)
+- Или создать простой backend endpoint для генерации JWT
+
+---
+
+## Ссылки
+
+- Главная: https://addmultiplayer.eu/
+- Документация: https://addmultiplayer.eu/guides
+- Tiptap + Vue: https://tiptap.dev/docs/vue-3/overview
+- Hocuspocus Provider: https://tiptap.dev/docs/hocuspocus/provider/configuration

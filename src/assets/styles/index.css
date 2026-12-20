@@ -1,0 +1,1287 @@
+/* Modal windows */
+
+/* index.css - IBM Plex Sans @font-face definitions */
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('IBMPlexSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('IBMPlexSans-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('IBMPlexSans-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('IBMPlexSans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('IBMPlexSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Vuetify reset sets html { overflow-y: scroll }, which always shows a scrollbar.
+   Use auto so it appears only when content actually overflows. */
+html {
+  overflow-y: auto;
+}
+
+/* Optional: set font-family on root (or use as needed) */
+:root {
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+html.dark-mode,
+body.dark-mode,
+.dark-mode #app {
+  background-color: #999999; /* Vuetify's dark theme background */
+}
+
+.v-dialog--scrollable.c-dialog .v-overlay__content {
+  max-width: 1280px;
+}
+
+/* Grid */
+
+.c-grid .c-btn {
+  padding-left: 0.5em;
+  padding-right: 0.5em;
+  min-width: 3em;
+}
+
+.c-grid .c-btn .v-icon {
+  padding-left: 0.75em;
+  padding-right: 0.75em;
+}
+
+.c-grid .c-btn .v-btn__prepend {
+  margin-inline: inherit;
+}
+
+.c-grid .c-toolbar {
+  padding-right: 1em;
+}
+
+.c-grid .c-grid-toolbar {
+  /*background: #80808080;*/
+  width: 100%;
+  padding-inline: 2em;
+  padding-top: 2em;
+  padding-bottom: 2em;
+  margin-inline: 0;
+  max-width: inherit;
+}
+
+.c-grid .c-toolbar .v-toolbar-title {
+  flex: inherit;
+  margin-right: 1em;
+}
+
+.c-toolbar.v-toolbar {
+  background-color: rgba(0, 0, 0, 0);
+}
+
+.c-in-cell-toolbar.v-toolbar {
+  background: none;
+}
+
+.c-grid .c-in-cell-toolbar.v-toolbar .v-toolbar__content {
+  height: inherit !important;
+}
+
+/* Alert message */
+
+.c-show-message {
+  position: fixed;
+  z-index: 2000;
+  top: 1em;
+  left: 0;
+  right: 0;
+  width: calc(100% - 2em);
+  max-width: 600px;
+  margin: auto;
+  border-width: 1px;
+  border-color: rgba(255, 255, 255, 0.8);
+  border-style: solid;
+  min-height: 4em;
+}
+
+.c-errors-list {
+  color: rgba(var(--v-theme-error));
+  font-size: 0.9em;
+  padding-left: 1.5em;
+}
+
+.c-errors-list li {
+  list-style-position: outside;
+}
+
+.c-row {
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+
+.c-error-text {
+  color: rgba(var(--v-theme-error));
+}
+
+/* Quiz */
+
+.quiz-question-num-btn.answered .v-btn__content {
+  color: white;
+  font-weight: bold;
+}
+
+.quiz-question-num-btn.answered.v-theme--dark {
+  background-color: rgba(var(--v-theme-brand-primary));
+}
+
+.quiz-question-num-btn.answered {
+  background-color: rgba(var(--v-theme-brand-primary-accent));
+  padding: 2px 4px;
+}
+
+.quiz-question-num-btn.v-theme--dark {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.quiz-question-num-btn {
+  width: calc(100% - 4px);
+  background-color: rgba(0, 0, 0, 0.075);
+  min-width: inherit;
+  padding: 0 8px;
+}
+
+.quiz-question-num-div {
+  width: 5%;
+  float: left;
+  margin-bottom: 4px;
+}
+
+.color-red {
+  color: red;
+}
+
+.text-align-center {
+  text-align: -webkit-center;
+  text-align: center;
+}
+
+.classroom-testing {
+}
+
+.classroom-event-code-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.self-testing {
+}
+
+@media (max-width: 960px) {
+  .quiz-question-num-div {
+    width: 10%;
+  }
+}
+
+@media (max-width: 600px) {
+  .quiz-question-num-div {
+    width: 20%;
+  }
+}
+
+/* Application */
+
+.v-application.v-theme--dark {
+  background-color: rgb(33, 33, 33);
+}
+
+/* Login */
+
+.login-plus-buttons {
+  padding-top: -0.5em;
+  padding-bottom: 1em;
+}
+
+.login-container .v-field.v-field--prepended {
+  --v-field-padding-start: 0.75em;
+}
+
+.login-container .v-container {
+  max-width: inherit;
+}
+
+.login-container .announcement-col {
+  padding-left: 0;
+  padding-right: 0;
+  padding-bottom: 1.5em;
+}
+
+.float-left {
+  float: left;
+}
+
+.float-right {
+  float: right;
+}
+
+.login-container .v-row {
+  margin-left: -16px;
+  margin-right: -16px;
+}
+
+.login-container .login-card .v-row {
+  margin-left: -12px;
+  margin-right: -12px;
+}
+
+@media (min-width: 960px) {
+  .login-container {
+    padding: 0;
+    margin: 0 0 0 233px;
+    height: 100%;
+    width: calc(100% - 466px);
+    max-width: 100%;
+  }
+}
+
+.login-container .google-play-div {
+  width: 162px;
+  margin: auto;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.login-container .v-field__prepend-inner {
+  padding-right: 0.5em;
+  padding-left: 0.5em;
+  background-color: inherit;
+  border-right: 1px dotted #d0d0d0;
+}
+
+.login-container .v-field__append-inner {
+  padding-right: 0.5em;
+  padding-left: 0.5em;
+  background-color: inherit;
+  border-left: 1px dotted #d0d0d0;
+}
+
+.login-container .v-field {
+  padding-left: inherit;
+  padding-right: inherit;
+}
+
+.login-container .v-label {
+  --v-medium-emphasis-opacity: 0.99;
+}
+
+.login-container .metodicheckij-czentr .v-col {
+  padding-bottom: 0;
+}
+
+.login-container .metodicheckij-czentr .v-label {
+  white-space: normal;
+}
+
+.metodicheckij-czentr .v-label {
+  font-weight: 300;
+  color: white;
+  font-size: 1.3em;
+}
+
+.repeticzionnyhj-ekzamen {
+  color: white;
+  font-weight: 500;
+}
+
+.repeticzionnyhj-ekzamen .v-label {
+  font-size: 1.3em;
+}
+
+.repeticzionnyhj-ekzamen-mpe .v-col {
+  margin-bottom: 0em;
+}
+
+.repeticzionnyhj-ekzamen-mpe .v-label {
+  font-size: 1.3em;
+  color: white;
+  max-width: 600px;
+  white-space: normal;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .metodicheckij-czentr .v-label {
+    font-size: 1.3em;
+    color: white;
+  }
+}
+
+.login-underlay {
+  width: 100%;
+  position: fixed;
+  height: 100%;
+  left: 0;
+  top: 0;
+  background-color: rgba(33, 16, 142, 1) !important;
+}
+
+@media (min-width: 960px) {
+  .login-underlay-2 {
+    width: calc(100% - 466px);
+    position: fixed;
+    height: 100%;
+    left: 233px;
+    top: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+
+  .login-underlay {
+    width: 100%;
+    position: fixed;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background-color: rgba(50, 63, 166, 1);
+  }
+
+  .login-underlay.he {
+    background-image: url('../images/sechenov-logo-white-vertical.svg');
+    background-position: 1em 1em;
+    background-size: 200px 235px;
+  }
+
+  .login-underlay.mpe {
+    background-image: url('../images/minzdrav-rossii-gerb-text.svg');
+    background-position: 1em 1em;
+    background-size: 196px 224px;
+  }
+}
+
+.manual {
+  font-size: 1em;
+}
+
+.announcement-alert {
+  width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+  border-top: 2px solid rgba(255, 160, 0, 0.8);
+  border-bottom: 2px solid rgba(255, 160, 0, 0.8);
+  font-size: 1.1em;
+}
+
+.announcement-content-text > h4 {
+  text-align: center;
+  margin-bottom: 0.5em;
+}
+
+.announcement-content-text > div {
+  text-align: center;
+}
+
+.announcement-alert a {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.v-alert.announcement-alert {
+  border-radius: 0;
+}
+
+.announcement-content-text {
+  margin: auto;
+  max-width: 960px;
+}
+
+.announcement-content :deep(*) {
+  color: inherit !important;
+  background-color: transparent !important;
+  border-color: currentColor !important;
+  max-width: 100% !important;
+  overflow-wrap: break-word !important;
+  word-wrap: break-word !important;
+  box-sizing: border-box !important;
+}
+
+.announcement-content :deep(img),
+.announcement-content :deep(table),
+.announcement-content :deep(iframe) {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+.announcement-content :deep(a) {
+  color: #1976d2 !important;
+  text-decoration: underline;
+  word-break: break-word;
+}
+
+/* Quiz attempt statistics */
+
+.v-card.attempt-statistics-page {
+  box-shadow: none;
+}
+
+.quiz-attempt-statistics * {
+  font-size: 1.1rem;
+}
+
+.quiz-attempt-statistics p {
+  min-height: 0;
+}
+
+.quiz-attempt-statistics h1 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25em;
+  color: rgba(50, 63, 166, 0.8);
+}
+
+.v-theme--dark .quiz-attempt-statistics h1 {
+  color: rgba(176, 183, 232, 0.8);
+}
+
+.quiz-attempt-statistics h2 {
+  margin-bottom: 0.25em;
+  margin-top: 1em;
+  background-color: rgba(50, 63, 166, 0.1);
+  font-weight: normal;
+  padding: 0.125em 0.5em;
+  border-radius: 4px;
+  border-bottom: 3px solid rgba(50, 63, 166, 0.4);
+}
+.v-theme--dark .quiz-attempt-statistics h2 {
+  background-color: rgba(176, 183, 232, 0.1);
+  border-bottom: 3px solid rgba(176, 183, 232, 0.4);
+}
+
+.quiz-attempt-statistics h3 {
+  margin-bottom: 0.25em;
+  margin-top: 0.75em;
+  font-style: italic;
+  font-weight: normal;
+}
+
+.quiz-attempt-statistics .answer-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.25em 0;
+}
+
+.quiz-attempt-statistics img.correct-or-chosen {
+  width: 24px;
+  height: 24px;
+}
+
+.quiz-attempt-statistics .answer-table td {
+  border-bottom: 1px dotted lightgray;
+  padding: 0.125em;
+}
+
+.quiz-attempt-statistics .answer-table tr:first-of-type td {
+  border-top: 1px solid lightgray;
+}
+
+.quiz-attempt-statistics .answer-table tr:last-of-type td {
+  border-bottom: 1px solid lightgray;
+}
+
+.quiz-attempt-statistics .answer-table .td-1 {
+  width: 10px;
+}
+
+.quiz-attempt-statistics .answer-table .td-2 {
+  width: 60px;
+  text-align: center;
+  padding-top: 0.5em;
+}
+
+.quiz-attempt-statistics .answer-table .td-2 p {
+  min-height: 30px;
+}
+
+.quiz-attempt-statistics .num {
+  background-color: rgba(50, 63, 166, 0.1);
+  margin-left: 0.25em;
+  padding: 0.125em 0.5em;
+  border-radius: 50px;
+  min-width: 37px !important;
+  font-style: normal;
+  font-weight: bold;
+  display: inline-block;
+  text-align: center;
+  border: 3px solid rgba(50, 63, 166, 0.4);
+}
+
+.v-theme--dark .quiz-attempt-statistics .num {
+  background-color: rgba(176, 183, 232, 0.1);
+  border: 3px solid rgba(176, 183, 232, 0.4);
+}
+
+.question-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.question-button {
+  border: 3px solid rgba(50, 63, 166, 0.4);
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.v-theme--dark .question-button {
+  border: 3px solid rgba(176, 183, 232, 0.4);
+}
+
+.question-icon-button {
+  padding: 6px 10px;
+  min-width: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.v-theme--dark .feedback-button {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Multicase viewer */
+.multicase-viewer .case-questions-table {
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.multicase-viewer .case-questions-table td:first-child {
+  width: 135px;
+  min-width: 135px;
+  max-width: 135px;
+}
+
+.multicase-viewer .case-questions-table td,
+.multicase-viewer .case-questions-table th {
+  border: 1px solid #000;
+  padding: 8px;
+}
+
+.multicase-viewer h3 {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.multicase-viewer .tableblock {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.multicase-viewer .tableblock td,
+.multicase-viewer .tableblock th {
+  border: 1px solid #000;
+  padding: 8px;
+}
+
+.multicase-viewer .table-header {
+  font-weight: bold;
+  text-align: center;
+}
+
+.multicase-viewer .case-questions-table ol,
+.multicase-viewer .case-questions-table ul {
+  margin-left: 15px;
+}
+
+.multicase-viewer .case-questions-table td img {
+  max-width: 100%;
+  height: auto;
+  width: auto;
+}
+
+.multicase-viewer p.case-code {
+  font-weight: bold;
+  text-align: right;
+}
+
+/* Multicase attempt page */
+.multicase-attempt-page {
+  height: calc(100dvh - var(--v-layout-top, 0px));
+  overflow: hidden;
+}
+
+.multicase-attempt-page .multicase-attempt-layout {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.multicase-attempt-page .multicase-attempt-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.multicase-attempt-page .fill-height {
+  height: 100%;
+}
+
+.multicase-attempt-page .main-table {
+  height: 100%;
+  width: 100%;
+  border: none !important;
+  background: transparent !important;
+}
+
+.multicase-attempt-page .main-table table {
+  height: 100%;
+}
+
+/* Override Vuetify's td padding (0 16px) so cell backgrounds span the full width */
+.multicase-attempt-page .main-table .v-table__wrapper > table > tbody > tr > td {
+  padding: 0;
+}
+
+.multicase-attempt-page .top-row {
+  height: 50%;
+}
+
+.multicase-attempt-page .left-cell {
+  width: 30%;
+  vertical-align: top;
+  padding: 0;
+}
+
+.multicase-attempt-page .right-cell {
+  width: 70%;
+  vertical-align: top;
+  padding: 0;
+}
+
+.multicase-attempt-page .bottom-row {
+  height: 50%;
+}
+
+.multicase-attempt-page .questions-cell {
+  padding: 0;
+  vertical-align: top;
+}
+
+.multicase-attempt-page .scroll-content {
+  height: 100%;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.multicase-attempt-page .questions-header {
+  width: 100%;
+  margin: 0;
+  padding: 8px 0;
+}
+
+.multicase-attempt-page .questions-content-wrapper {
+  padding: 24px 40px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  overflow-y: auto;
+  max-height: calc(50vh - 40px);
+  text-align: left;
+}
+
+.multicase-attempt-page .pagination-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.multicase-attempt-page .border-r {
+  border-right: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+}
+
+.multicase-attempt-page .text-success-bright {
+  color: #00e676 !important;
+}
+
+.multicase-attempt-page .section-indicator {
+  min-width: 0;
+  padding: 4px 0;
+  border-radius: 4px;
+  color: #0d47a1;
+  background-color: rgb(0, 25, 255, 0.12);
+  margin: 0 1px;
+  cursor: default;
+  transition: background-color 0.2s;
+  text-align: center;
+  font-weight: 700;
+}
+
+.multicase-attempt-page .section-indicator:hover {
+  background-color: rgba(25, 118, 210, 0.25);
+}
+
+.multicase-attempt-page .section-indicator.active-section {
+  background-color: #1976d2;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.multicase-attempt-page .pagination-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.multicase-attempt-page .pagination-wrapper {
+  margin-bottom: 24px;
+  width: fit-content;
+}
+
+.multicase-attempt-page .next-button {
+  margin-left: 0;
+}
+
+.multicase-attempt-page .section-bar {
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.multicase-attempt-page .justification-box {
+  background-color: #f0f7ff;
+  border-left: 4px solid #1976d2;
+  border-radius: 4px;
+  width: 100%;
+}
+
+.multicase-attempt-page .case-list-table {
+  tbody tr {
+    cursor: pointer;
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+    &.active-row {
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+.multicase-attempt-page [id^='section-'] {
+  scroll-margin-top: 60px;
+}
+
+/* Увеличенный просмотр изображений из контента */
+.multicase-attempt-page .right-cell img,
+.multicase-attempt-page .questions-content-wrapper img {
+  cursor: zoom-in;
+}
+
+.image-preview-card {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+}
+
+.image-preview-img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 48px);
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.image-preview-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: #fff;
+}
+
+.image-preview-close:hover {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Заголовки диалогов: перенос длинного текста вместо обрезки */
+.attempt-dialog-title {
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal !important;
+  word-break: break-word;
+}
+
+.attempt-dialog-title > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.attempt-dialog-title > .v-btn {
+  flex: 0 0 auto;
+}
+
+/* Mobile / tablet layout */
+@media (max-width: 960px) {
+  .multicase-attempt-page .multicase-attempt-main {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .multicase-attempt-page .attempt-content {
+    display: block;
+    height: auto;
+  }
+
+  .multicase-attempt-page .main-table,
+  .multicase-attempt-page .main-table .v-table__wrapper {
+    height: auto;
+  }
+
+  .multicase-attempt-page .main-table .v-table__wrapper {
+    overflow: visible;
+  }
+
+  .multicase-attempt-page .main-table > .v-table__wrapper > table {
+    height: auto;
+  }
+
+  .multicase-attempt-page .main-table > .v-table__wrapper > table,
+  .multicase-attempt-page .main-table > .v-table__wrapper > table > tbody,
+  .multicase-attempt-page .main-table > .v-table__wrapper > table > tbody > tr,
+  .multicase-attempt-page .main-table > .v-table__wrapper > table > tbody > tr > td {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .multicase-attempt-page .main-table > .v-table__wrapper > table > tbody > tr.top-row {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .multicase-attempt-page .left-cell {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  }
+
+  .multicase-attempt-page .left-cell .scroll-content {
+    height: auto;
+    overflow: visible;
+    padding: 8px 12px;
+  }
+
+  .multicase-attempt-page .left-cell .v-list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .multicase-attempt-page .left-cell .v-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .multicase-attempt-page .left-cell .v-list-item {
+    flex: 0 0 auto;
+    min-width: 0;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 18px;
+    background-color: rgba(25, 118, 210, 0.08);
+  }
+
+  .multicase-attempt-page .left-cell .v-list-item.ml-4 {
+    margin-left: 0 !important;
+  }
+
+  .multicase-attempt-page .left-cell .v-list-item-title {
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .multicase-attempt-page .left-cell .v-list-item--active {
+    background-color: #1976d2;
+    color: #fff;
+  }
+
+  .multicase-attempt-page .left-cell .v-list-item--active .v-list-item-title,
+  .multicase-attempt-page .left-cell .v-list-item--active .v-icon {
+    color: inherit;
+  }
+
+  .multicase-attempt-page .right-cell {
+    width: 100%;
+  }
+
+  .multicase-attempt-page .right-cell .scroll-content {
+    height: auto;
+    overflow: visible;
+    padding: 16px;
+  }
+
+  .multicase-attempt-page .bottom-row {
+    height: auto;
+  }
+
+  .multicase-attempt-page .questions-content-wrapper {
+    max-height: none;
+    overflow: visible;
+    padding: 16px;
+  }
+
+  .multicase-attempt-page .pagination-wrapper {
+    width: 100%;
+  }
+
+  .multicase-attempt-page .section-bar {
+    width: 100% !important;
+  }
+
+  .multicase-attempt-page .questions-content-wrapper .d-flex.align-center {
+    flex-wrap: wrap;
+    align-items: flex-start !important;
+    row-gap: 4px;
+  }
+
+  .multicase-attempt-page .questions-content-wrapper .d-flex.align-center > .flex-shrink-0 {
+    flex-shrink: 1 !important;
+    flex-grow: 1;
+    min-width: 0;
+  }
+
+  .multicase-attempt-page .right-cell img,
+  .multicase-attempt-page .questions-content-wrapper img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .multicase-attempt-page .right-cell table,
+  .multicase-attempt-page .questions-content-wrapper table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .multicase-attempt-page .case-list-table .v-table__wrapper {
+    overflow-x: auto;
+  }
+
+  .multicase-attempt-page .case-list-table th:first-child,
+  .multicase-attempt-page .case-list-table td:first-child {
+    width: 48px;
+  }
+
+  .multicase-attempt-page .case-list-table th:last-child,
+  .multicase-attempt-page .case-list-table td:last-child {
+    width: 64px;
+  }
+
+  .multicase-attempt-page .case-list-table th,
+  .multicase-attempt-page .case-list-table td {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 600px) {
+  .multicase-attempt-page .attempt-toolbar .v-toolbar__content {
+    padding-inline: 8px;
+  }
+
+  .multicase-attempt-page .case-list-btn {
+    min-width: 40px;
+    margin-right: 4px !important;
+    padding-inline: 8px;
+  }
+
+  .multicase-attempt-page .case-list-btn-text {
+    display: none;
+  }
+
+  .multicase-attempt-page .case-list-btn .v-icon {
+    margin-inline-end: 0 !important;
+  }
+
+  .multicase-attempt-page .attempt-timer {
+    margin-right: 0 !important;
+  }
+
+  .multicase-attempt-page .attempt-timer .timer-label {
+    display: none;
+  }
+
+  .multicase-attempt-page .attempt-timer .timer-minutes::after {
+    content: ':';
+  }
+
+  .multicase-attempt-page .attempt-timer .timer-seconds {
+    margin-left: 2px !important;
+  }
+
+  .multicase-attempt-page .pagination-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .multicase-attempt-page .pagination-buttons {
+    justify-content: center;
+  }
+
+  .multicase-attempt-page .next-button {
+    width: 100%;
+  }
+
+  .multicase-attempt-page .questions-content-wrapper,
+  .multicase-attempt-page .right-cell .scroll-content {
+    padding: 12px;
+  }
+
+  .multicase-attempt-page .questions-header {
+    font-size: 0.95rem;
+  }
+
+  .attempt-dialog-title {
+    align-items: flex-start !important;
+    font-size: 1.1rem !important;
+    line-height: 1.3 !important;
+    padding: 10px 12px !important;
+  }
+
+  .multicase-attempt-page .case-list-table th,
+  .multicase-attempt-page .case-list-table td {
+    padding: 8px !important;
+    font-size: 0.8rem;
+  }
+}
+
+/* Personal info — mobile (< 600 px) */
+@media (max-width: 600px) {
+  /* Режим просмотра профиля: пары "метка → значение"stack vertically */
+  .personal-info-profile-table .v-table__wrapper table,
+  .personal-info-profile-table .v-table__wrapper table tbody,
+  .personal-info-profile-table .v-table__wrapper table tbody tr,
+  .personal-info-profile-table .v-table__wrapper table tbody tr td {
+    display: block;
+    width: 100%;
+    border: none;
+  }
+
+  .personal-info-profile-table .v-table__wrapper table tbody tr td {
+    text-align: left;
+    padding: 8px 0 !important;
+    font-size: 0.95rem;
+  }
+
+  .personal-info-profile-table .v-table__wrapper table tbody tr td:first-child {
+    font-weight: bold;
+    opacity: 0.65;
+  }
+
+  /* Таблица специальностей — горизонтальная прокрутка на мобильных */
+  .personal-info-specialities-grid .v-table__wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Group */
+.group-div-attention {
+  background-color: #046bb544 !important;
+  padding-left: 15px;
+  margin-top: 15px;
+  margin-bottom: 18px;
+  border-radius: 6px;
+}
+
+.group-div {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+  padding-left: 15px;
+  margin-top: 15px;
+  margin-bottom: 18px;
+  border-radius: 6px;
+}
+
+/* Forms */
+.c-form-wrapper-toolbar {
+  background-color: white !important;
+}
+
+/* Buttons */
+.c-btn {
+  margin: 4px;
+}
+
+/* Длинный текст на кнопке переносится, а не обрезается (мобильные экраны) */
+.multicase-other-speciality-btn {
+  height: auto !important;
+  min-height: 36px;
+  max-width: 100%;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.multicase-other-speciality-btn .v-btn__content {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .multicase-other-speciality-btn {
+    width: calc(100% - 8px);
+  }
+}
+
+/* everything */
+.unselectable {
+  -webkit-user-select: none; /* Safari */
+  -ms-user-select: none; /* IE 10 and IE 11 */
+  user-select: none; /* Standard syntax */
+}
+
+/* Icons */
+.success-icon {
+  background-color: #4caf50;
+  border-radius: 50%;
+  padding: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.error-icon {
+  background-color: #f44336;
+  border-radius: 50%;
+  padding: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.add-feedback-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100;
+  text-transform: none;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+@media (max-width: 600px) {
+  .add-feedback-btn {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    width: calc(100% - 32px);
+    margin: 16px;
+    z-index: auto;
+  }
+}
+
+.document-editor {
+    border-top: 1px dashed gray;
+}
+
+.document-editor table {
+    border-collapse: collapse;
+}
+.document-editor th {
+    border: 1px solid grey;
+    font-size: 0.9em;
+
+}
+
+.document-editor td, .document-editor th  {
+    border: 1px solid grey;
+    padding: 0.25em;
+}
+
+/* .collaboration-carets__label { */
+/*     padding: 0.25em 0.5em; */
+/*     border-radius: 2em; */
+/*     width: inherit; */
+/*     display: inline; */
+/*     margin-left: 0.25em; */
+/*     margin-right: 0.25em; */
+/* } */
+
+/* внешний caret — узкая вертикальная линия */
+.collaboration-carets__caret {
+    display: inline-block;
+    width: 0;                 /* линия = только border-left */
+    height: 1.2em;
+    border-left: 2px solid;   /* цвет придёт из инлайнового border-color */
+    border-top: 0;
+    border-right: 0;
+    border-bottom: 0;
+    vertical-align: text-bottom;
+    margin-left: -1px;
+    margin-right: -1px;
+    position: relative;       /* база для absolute-плашки */
+    /* сброс возможных стилей ProseMirror-widget */
+    padding: 0;
+    background: transparent;
+}
+
+/* плашка с именем — вне потока, над линией */
+.collaboration-carets__caret .collaboration-carets__label {
+    position: absolute;
+    left: 0;                  /* привязываем к линии */
+    bottom: 100%;             /* над линией */
+    transform: translateX(-50%);
+    margin: 0 0 0.15em 0;
+
+    /* оформление */
+    padding: 0.15em 0.4em;
+    border-radius: 0.4em;
+    /* background-color приходит инлайном — не переопределяем */
+    color: #fff;
+    font-size: 0.75em;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+    width: auto;
+    display: block;
+}
