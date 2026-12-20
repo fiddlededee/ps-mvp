@@ -12,7 +12,7 @@
   "scripts": {
     "dev": "vite --port 3000 --host localhost",
     "build": "run-p type-check \"build-only {@}\" --",
-    "build-only": "vite build --base=/pasports-mvp/",
+    "build-only": "vite build --base=/ps-mvp/",
     "type-check": "vue-tsc --build --force",
     "preview": "vite preview --port 8080 --host localhost",
     "lint": "eslint . && prettier --check ./",
