@@ -1220,8 +1220,22 @@ body.dark-mode,
   }
 }
 
-.document-editor {
-    border-top: 1px dashed gray;
+/* .document-editor { */
+/*     border-top: 1px dashed gray; */
+/* } */
+
+
+.document-editor ul,
+.document-editor ol {
+  list-style-position: outside;
+  padding-left: 1.4em; /* место под маркер слева */
+  margin-left: 0;
+}
+
+.document-editor li {
+  display: list-item;
+  text-indent: 0;
+  margin: 0.3em 0;
 }
 
 .document-editor table {
@@ -1284,4 +1298,8 @@ body.dark-mode,
     pointer-events: none;
     width: auto;
     display: block;
+}
+.c-toolbar {
+    border-bottom: 1px dashed grey;
+    margin-bottom: 1em;
 }
